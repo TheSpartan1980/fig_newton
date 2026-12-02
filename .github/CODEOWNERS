@@ -1,0 +1,4 @@
+# Default owner for everything in this repository.
+# Every new pull request is routed here for review, which triggers the
+# "review requested" notification on web and in the GitHub mobile app.
+* @TheSpartan1980
