@@ -1,0 +1,34 @@
+plugins:
+  - rubocop-rspec
+
+AllCops:
+  TargetRubyVersion: 3.2
+  NewCops: enable
+  SuggestExtensions: false
+
+# method_missing is the gem's public API: config keys are read as method names.
+# Responding to respond_to_missing? would be a behaviour change, not a lint fix,
+# so the cop stays off until that is designed deliberately.
+Style/MissingRespondToMissing:
+  Enabled: false
+
+# The specs read better as `subject`; naming it in 41 places is churn with no
+# gain in safety or clarity.
+RSpec/NamedSubject:
+  Enabled: false
+
+# Development dependencies live in the gemspec here; that is the project's
+# existing layout and moving them is not part of this change.
+Gemspec/DevelopmentDependencies:
+  Enabled: false
+
+# No required_ruby_version is declared. Choosing a floor drops support for older
+# Rubies, so it is tracked separately rather than smuggled in with the linter.
+Gemspec/RequiredRubyVersion:
+  Enabled: false
+
+# This file tests the FigNewton::VERSION constant, so there is no class name for
+# the file path to match.
+RSpec/SpecFilePathFormat:
+  Exclude:
+    - spec/fig_newton/version_spec.rb

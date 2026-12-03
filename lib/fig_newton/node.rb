@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
-require File.dirname(__FILE__) + '/missing'
+require_relative 'missing'
 
 module FigNewton
+  # Wraps a nested hash so its keys can be read as methods.
   class Node
     include FigNewton::Missing
 

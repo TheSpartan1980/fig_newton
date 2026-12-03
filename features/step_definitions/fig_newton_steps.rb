@@ -16,9 +16,7 @@ Given(/^I have a yml file that is named after the hostname$/) do
   FigNewton.yml = nil
   FigNewton.yml_directory = 'config/yaml'
   @hostname = Socket.gethostname
-  File.open("config/yaml/#{@hostname}.yml", 'w') do |file|
-    file.write("from_the_hostname_file:  read from the hostname file\n")
-  end
+  File.write("config/yaml/#{@hostname}.yml", "from_the_hostname_file:  read from the hostname file\n")
 end
 
 When(/^I have read the default file from the default directory$/) do
@@ -50,7 +48,7 @@ end
 When(/^I ask for a value that does not exist named "(.+)" that has a default lambda returning "(.+)"$/) do |key, value|
   mylambda = lambda { |property|
     @lambda_property = property
-    return value
+    value
   }
   @value = FigNewton.send key, &mylambda
 end

@@ -1,9 +1,14 @@
+# frozen_string_literal: true
+
 require 'spec_helper'
 
 RSpec.describe FigNewton::Missing do
+  subject { test_class.new }
+
   let(:test_class) do
     Class.new do
       include FigNewton::Missing
+
       attr_accessor :yml
       attr_reader :yml_directory
 
@@ -12,12 +17,10 @@ RSpec.describe FigNewton::Missing do
       end
 
       def load(_file)
-        @yml ||= {}
+        @yml ||= {} # rubocop:disable Naming/MemoizedInstanceVariableName -- mirrors FigNewton::Missing
       end
     end
   end
-
-  subject { test_class.new }
 
   describe '#method_missing' do
     context 'with loaded data' do
@@ -58,9 +61,11 @@ RSpec.describe FigNewton::Missing do
       end
 
       it 'wraps Hash values in a FigNewton::Node' do
-        result = subject.nested
-        expect(result).to be_an_instance_of(FigNewton::Node)
-        expect(result.a).to eq(1)
+        expect(subject.nested).to be_an_instance_of(FigNewton::Node)
+      end
+
+      it 'exposes wrapped hash keys as methods' do
+        expect(subject.nested.a).to eq(1)
       end
 
       it 'returns String values directly' do
@@ -111,10 +116,11 @@ RSpec.describe FigNewton::Missing do
     end
 
     context 'with FIG_NEWTON_FILE set' do
+      let(:yaml_double) { { 'key' => 'value' } }
+
       it 'loads the specified file' do
         ENV['FIG_NEWTON_FILE'] = 'custom.yml'
-        allow(File).to receive(:read).with('config/environments/custom.yml').and_return("key: value")
-        yaml_double = { 'key' => 'value' }
+        allow(File).to receive(:read).with('config/environments/custom.yml').and_return('key: value')
         allow(YAML).to receive(:load).and_return(yaml_double)
 
         subject.read_file
@@ -148,8 +154,9 @@ RSpec.describe FigNewton::Missing do
 
     context 'with no env var or hostname file' do
       it 'falls back to default.yml' do
-        expect(FigNewton).to receive(:load).with('default.yml')
+        allow(FigNewton).to receive(:load)
         subject.read_file
+        expect(FigNewton).to have_received(:load).with('default.yml')
       end
     end
   end

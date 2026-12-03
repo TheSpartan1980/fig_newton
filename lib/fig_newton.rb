@@ -5,6 +5,7 @@ require 'fig_newton/node'
 require 'fig_newton/missing'
 require 'yml_reader'
 
+# Loads configuration YAML files and exposes their keys as methods.
 module FigNewton
   extend YmlReader
   extend FigNewton::Missing
