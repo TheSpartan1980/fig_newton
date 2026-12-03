@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require File.expand_path('lib/fig_newton/version', __dir__)
 
 Gem::Specification.new do |gem|
@@ -10,7 +12,6 @@ Gem::Specification.new do |gem|
 
   gem.executables   = `git ls-files -- bin/*`.split("\n").map { |f| File.basename(f) }
   gem.files         = `git ls-files`.split("\n")
-  gem.test_files    = `git ls-files -- {test,spec,features}/*`.split("\n")
   gem.name          = 'fig_newton'
   gem.require_paths = ['lib']
   gem.version       = FigNewton::VERSION
@@ -19,4 +20,9 @@ Gem::Specification.new do |gem|
 
   gem.add_development_dependency 'cucumber', '>= 7.1'
   gem.add_development_dependency 'rspec', '>= 3.11'
+  # Pinned: Gemfile.lock is not committed, and NewCops: enable means a new
+  # RuboCop release can fail CI without a code change.
+  gem.add_development_dependency 'rubocop', '~> 1.93'
+  gem.add_development_dependency 'rubocop-rspec', '~> 3.11'
+  gem.metadata['rubygems_mfa_required'] = 'true'
 end
