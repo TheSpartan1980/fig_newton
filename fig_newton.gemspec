@@ -15,7 +15,7 @@ Gem::Specification.new do |gem|
   gem.require_paths = ['lib']
   gem.version       = FigNewton::VERSION
 
-  gem.add_dependency 'yml_reader', '>= 0.7'
+  gem.add_dependency 'yml_reader', '~> 0.7'
 
   gem.add_development_dependency 'cucumber', '>= 7.1'
   gem.add_development_dependency 'rspec', '>= 3.11'
