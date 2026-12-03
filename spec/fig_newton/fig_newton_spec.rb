@@ -108,4 +108,52 @@ RSpec.describe FigNewton do
       expect { described_class.some_key }.to raise_error(Psych::SyntaxError)
     end
   end
+
+  describe 'loading configuration' do
+    let(:config_dir) { Dir.mktmpdir }
+
+    before do
+      allow(Socket).to receive(:gethostname).and_return('testhost')
+      described_class.yml_directory = config_dir
+      described_class.yml = nil
+    end
+
+    after do
+      described_class.yml_directory = nil
+      described_class.yml = nil
+      FileUtils.remove_entry(config_dir)
+    end
+
+    it 'evaluates ERB in a file loaded explicitly' do
+      File.write(File.join(config_dir, 'erb.yml'), "computed: <%= 1 + 1 %>\n")
+
+      described_class.load('erb.yml')
+
+      expect(described_class.computed).to eq(2)
+    end
+
+    it 'evaluates ERB in the default.yml fallback' do
+      File.write(File.join(config_dir, 'default.yml'), "computed: <%= 1 + 1 %>\n")
+
+      expect(described_class.computed).to eq(2)
+    end
+
+    it 'merges multiple files in order, with a later file winning' do
+      File.write(File.join(config_dir, 'a.yml'), "shared: from_a\nonly_a: 1\n")
+      File.write(File.join(config_dir, 'b.yml'), "shared: from_b\nonly_b: 2\n")
+
+      described_class.load('a.yml,b.yml')
+
+      expect(described_class.yml).to eq('shared' => 'from_b', 'only_a' => 1, 'only_b' => 2)
+    end
+
+    it 'inserts a partial with include_yml' do
+      File.write(File.join(config_dir, 'shared.yml'), "  alpha: 1\n  beta: 2\n")
+      File.write(File.join(config_dir, 'main.yml'), "shared:\n<%= include_yml('shared.yml') %>\n")
+
+      described_class.load('main.yml')
+
+      expect(described_class.shared.to_hash).to eq('alpha' => 1, 'beta' => 2)
+    end
+  end
 end
