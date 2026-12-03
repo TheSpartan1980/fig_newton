@@ -1,3 +1,9 @@
+=== Unreleased
+* Enhancements
+  * Added Ruby 4.0 to the CI matrix
+* Fixes
+  * Declared the minimum supported Ruby as 3.3 and dropped EOL Ruby 3.2 from CI
+
 === Version 1.2.0
 * Enhancements
   * Dropped EOL Ruby versions (2.6, 2.7, 3.0) from CI and added 3.1+

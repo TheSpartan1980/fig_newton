@@ -2,7 +2,7 @@ plugins:
   - rubocop-rspec
 
 AllCops:
-  TargetRubyVersion: 3.2
+  TargetRubyVersion: 3.3
   NewCops: enable
   SuggestExtensions: false
 
@@ -20,11 +20,6 @@ RSpec/NamedSubject:
 # Development dependencies live in the gemspec here; that is the project's
 # existing layout and moving them is not part of this change.
 Gemspec/DevelopmentDependencies:
-  Enabled: false
-
-# No required_ruby_version is declared. Choosing a floor drops support for older
-# Rubies, so it is tracked separately rather than smuggled in with the linter.
-Gemspec/RequiredRubyVersion:
   Enabled: false
 
 # This file tests the FigNewton::VERSION constant, so there is no class name for
