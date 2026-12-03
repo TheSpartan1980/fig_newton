@@ -82,6 +82,30 @@ class MyPage
 end
 ````
 
+Missing keys can also be supplied by a block, which receives the key name. An explicit default wins over the block:
+
+```ruby
+FigNewton.database_password('fallback') { |key| "generated_#{key}" }
+FigNewton.database_password { |key| "generated_#{key}" }
+```
+
+A lambda or proc is passed the same way:
+
+```ruby
+fallback = ->(key) { "generated_#{key}" }
+FigNewton.database_password(&fallback)
+```
+
+A key with no value, default or block raises `NoMethodError`.
+
+Nested hashes come back wrapped in `FigNewton::Node`, so their keys are methods too:
+
+```ruby
+# database:
+#   host: db.internal
+FigNewton.database.host
+```
+
 If you have an environment variable `FIG_NEWTON_FILE` set then it will read that file by default. This makes it easy to
 set the environment via your `cucumber.yml` file like this:
 
@@ -98,6 +122,60 @@ configuration file for your environment.
 Another way to set the file to use is to create a file based on the hostname of the computers on which it will run. For
 example, if we have an environment named _development.mydomain.com_ and another environment named _test.mydomain.com_
 and yet another named _systemtest.mydomain.com_ we can create files named the same as the domain with the yml extension.
+
+## ERB in YAML files
+
+Files read through `FigNewton.load` — including the `default.yml` fallback — and files named by `FIG_NEWTON_FILE` are
+evaluated as ERB before the YAML is parsed, so they can read the environment or compute values at load time:
+
+```yaml
+base_url: <%= ENV.fetch('BASE_URL', 'http://localhost:3000') %>
+```
+
+`include_yml` inserts another file at that point. The content is inserted verbatim, so indent it to fit:
+
+```yaml
+shared:
+<%= include_yml('shared.yml') %>
+```
+
+A file selected by hostname is the exception: it is read with `YAML.load_file` and is **not** evaluated as ERB.
+
+## Worked example
+
+`config/environments/default.yml`:
+
+```yaml
+base_url: <%= ENV.fetch('BASE_URL', 'http://localhost:3000') %>
+retries: 3
+database:
+  host: <%= ENV.fetch('DB_HOST', 'localhost') %>
+  port: 5432
+```
+
+Load it once in your `spec_helper.rb` or Cucumber `env.rb`:
+
+```ruby
+require 'fig_newton'
+
+FigNewton.load('default.yml')
+```
+
+Then read values anywhere in your code:
+
+```ruby
+FigNewton.base_url             # => "http://localhost:3000"
+FigNewton.retries              # => 3
+FigNewton.database.host        # => "localhost"
+FigNewton.database.port        # => 5432
+
+FigNewton.timeout('30')                        # => "30"
+FigNewton.timeout { |key| "#{key} is not set" } # => "timeout is not set"
+FigNewton.timeout(&->(key) { "no #{key}" })     # => "no timeout"
+```
+
+Run the suite with `BASE_URL=https://ci.example.com` and `FigNewton.base_url` returns
+`"https://ci.example.com"` instead, because the file is rendered as ERB as it is loaded.
 
 ## Contributing
 
