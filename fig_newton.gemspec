@@ -13,8 +13,9 @@ Gem::Specification.new do |gem|
   gem.executables   = `git ls-files -- bin/*`.split("\n").map { |f| File.basename(f) }
   gem.files         = `git ls-files`.split("\n")
   gem.name          = 'fig_newton'
-  gem.require_paths = ['lib']
-  gem.version       = FigNewton::VERSION
+  gem.require_paths         = ['lib']
+  gem.required_ruby_version = '>= 3.3'
+  gem.version               = FigNewton::VERSION
 
   gem.add_dependency 'yml_reader', '~> 0.7'
 

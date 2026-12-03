@@ -13,6 +13,7 @@ be made as the data is stored centrally.
 
 This repository is a fork of [cheezy/fig_newton](https://github.com/cheezy/fig_newton) and is not published to RubyGems.
 The `fig_newton` gem on RubyGems is version 1.0 from 2017, so installing from there does not give you this code.
+FigNewton supports Ruby 3.3 and newer.
 
 Add this line to your application's Gemfile:
 
