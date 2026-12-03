@@ -40,8 +40,7 @@ never published.
 - `rubygems_mfa_required` in the gemspec. RuboCop asks for it; it only matters if the gem is ever published under a
   different name.
 
-## Current state
+## History
 
-`1.2.0` is in `lib/fig_newton/version.rb` and `CHANGELOG.md` but was never tagged. The most recent tag and release are
-`v1.1.0` (2022-04-07), so either tag the commit that finished 1.2.0 as `v1.2.0`, or bump to `1.2.1` and release that
-instead.
+`1.2.0` was never tagged when it was written. `v1.2.0` was added later on the commit that finished it (2026-07-14), so
+the changelog text at that tag is the original wording, not a later correction.
