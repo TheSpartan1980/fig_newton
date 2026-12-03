@@ -1,8 +1,18 @@
-=== Unreleased
+=== Version 1.2.1
 * Enhancements
-  * Added Ruby 4.0 to the CI matrix
+  * Added RuboCop with a clean run and a lint job in CI
+  * Tested on Ruby 3.3, 3.4 and 4.0, declared required_ruby_version >= 3.3 and dropped EOL Ruby 3.2
+  * Documented ERB support, block and lambda defaults, nested access and a worked example in the README
+  * Documented the GitHub-only release process in RELEASING.md
 * Fixes
-  * Declared the minimum supported Ruby as 3.3 and dropped EOL Ruby 3.2 from CI
+  * Pointed the CI badge at main
+  * Ran CI on every branch push so pull requests get checks
+  * Pinned yml_reader to ~> 0.7
+  * Renamed ChangeLog to CHANGELOG.md
+  * Added frozen_string_literal pragmas to lib
+  * Ignored .ruby-lsp/
+  * Corrected the installation instructions to install from git, not the 2017 RubyGems release
+  * Routed pull requests to the maintainer via CODEOWNERS
 
 === Version 1.2.0
 * Enhancements
