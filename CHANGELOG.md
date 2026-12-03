@@ -5,6 +5,7 @@
   * Corrected the missing quote in the README's require example
 * Enhancements
   * Covered missing, empty and invalid configuration files with specs
+  * Specified include_yml, multi-file loading and ERB through load
 
 === Version 1.2.1
 * Enhancements
