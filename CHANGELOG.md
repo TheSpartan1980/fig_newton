@@ -6,9 +6,9 @@
 
 === Version 1.2.0
 * Enhancements
-  * Dropped EOL Ruby versions (2.6, 2.7, 3.0) from CI and added 3.1+
+  * Dropped EOL Ruby versions (2.6, 2.7, 3.0) from CI and added 3.2 to 3.4
   * Bumped deprecated GitHub Actions (checkout, upload-artifact) from v2 to v4
-  * Expanded RSpec unit tests from 1 to 52 tests covering all modules, edge cases, and file-loading strategies
+  * Expanded RSpec unit tests from 1 to 45 tests covering all modules, edge cases, and file-loading strategies
 * Fixes
   * Removed obsolete Ruby 1.9 SimpleCov guard from spec_helper
 
