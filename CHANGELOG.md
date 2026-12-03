@@ -1,3 +1,9 @@
+=== Unreleased
+* Fixes
+  * Removed the RubyGems release rake task, which contradicted the GitHub-only release process
+  * Pointed the gem homepage at this repository and pinned the development dependencies
+  * Corrected the missing quote in the README's require example
+
 === Version 1.2.1
 * Enhancements
   * Added RuboCop with a clean run and a lint job in CI

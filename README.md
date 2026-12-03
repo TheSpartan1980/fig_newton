@@ -53,7 +53,7 @@ You can also specify a comma separated list of file names:
 FigNewton.load('english_messages.yml,spanish_messages.yml,french_messages.yml')
 ```
 
-Before you can access the data in the yml file(s) you will need to `require 'fig_newton` in your RSpec `spec_helper` or
+Before you can access the data in the yml file(s) you will need to `require 'fig_newton'` in your RSpec `spec_helper` or
 Cucumber `env.rb`. Then you can simply begin calling methods on the `FigNewton` module that match the keys in your yml
 file(s).
 
