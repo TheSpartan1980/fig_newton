@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'fig_newton/version'
 require 'fig_newton/node'
 require 'fig_newton/missing'
