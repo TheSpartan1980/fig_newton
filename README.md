@@ -11,6 +11,8 @@ be made as the data is stored centrally.
 
 ## Installation
 
+FigNewton supports Ruby 3.3 and newer.
+
 Add this line to your application's Gemfile:
 
     gem 'fig_newton'
