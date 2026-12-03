@@ -11,19 +11,21 @@ be made as the data is stored centrally.
 
 ## Installation
 
+This repository is a fork of [cheezy/fig_newton](https://github.com/cheezy/fig_newton) and is not published to RubyGems.
+The `fig_newton` gem on RubyGems is version 1.0 from 2017, so installing from there does not give you this code.
 FigNewton supports Ruby 3.3 and newer.
 
 Add this line to your application's Gemfile:
 
-    gem 'fig_newton'
+```ruby
+gem 'fig_newton', git: 'https://github.com/TheSpartan1980/fig_newton.git'
+```
 
 And then execute:
 
-    $ bundle
-
-Or install it yourself as:
-
-    $ gem install fig_newton
+```bash
+bundle install
+```
 
 ## Usage
 
