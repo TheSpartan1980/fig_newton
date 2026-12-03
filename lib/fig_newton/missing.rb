@@ -5,13 +5,14 @@ require 'socket'
 require 'erb'
 
 module FigNewton
+  # Resolves configuration keys through method_missing.
   module Missing
     def method_missing(*args, &block)
       read_file unless @yml
       m = args.first
       value = @yml[m.to_s]
       value = args[1] if value.nil?
-      value = block.call(m.to_s) if value.nil? and block
+      value = block.call(m.to_s) if value.nil? && block
       super if value.nil?
       value = FigNewton::Node.new(value) unless type_known? value
       value

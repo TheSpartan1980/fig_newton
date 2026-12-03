@@ -1,8 +1,11 @@
+# frozen_string_literal: true
+
 require 'spec_helper'
 
 RSpec.describe FigNewton::Node do
-  let(:data) { { 'name' => 'test', 'nested' => { 'key' => 'value' } } }
   subject { described_class.new(data) }
+
+  let(:data) { { 'name' => 'test', 'nested' => { 'key' => 'value' } } }
 
   describe '#initialize' do
     it 'stores the provided hash' do
@@ -11,8 +14,11 @@ RSpec.describe FigNewton::Node do
   end
 
   describe '#to_hash' do
-    it 'returns the underlying hash' do
+    it 'returns a Hash' do
       expect(subject.to_hash).to be_a(Hash)
+    end
+
+    it 'returns the underlying data' do
       expect(subject.to_hash['name']).to eq('test')
     end
   end
@@ -23,7 +29,7 @@ RSpec.describe FigNewton::Node do
     end
 
     it 'returns a Node for nested hashes' do
-      expect(subject.nested).to be_an_instance_of(FigNewton::Node)
+      expect(subject.nested).to be_an_instance_of(described_class)
     end
 
     it 'allows chained access on nested hashes' do
