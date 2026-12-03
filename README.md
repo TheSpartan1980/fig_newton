@@ -141,6 +141,42 @@ shared:
 
 A file selected by hostname is the exception: it is read with `YAML.load_file` and is **not** evaluated as ERB.
 
+## Worked example
+
+`config/environments/default.yml`:
+
+```yaml
+base_url: <%= ENV.fetch('BASE_URL', 'http://localhost:3000') %>
+retries: 3
+database:
+  host: <%= ENV.fetch('DB_HOST', 'localhost') %>
+  port: 5432
+```
+
+Load it once in your `spec_helper.rb` or Cucumber `env.rb`:
+
+```ruby
+require 'fig_newton'
+
+FigNewton.load('default.yml')
+```
+
+Then read values anywhere in your code:
+
+```ruby
+FigNewton.base_url             # => "http://localhost:3000"
+FigNewton.retries              # => 3
+FigNewton.database.host        # => "localhost"
+FigNewton.database.port        # => 5432
+
+FigNewton.timeout('30')                        # => "30"
+FigNewton.timeout { |key| "#{key} is not set" } # => "timeout is not set"
+FigNewton.timeout(&->(key) { "no #{key}" })     # => "no timeout"
+```
+
+Run the suite with `BASE_URL=https://ci.example.com` and `FigNewton.base_url` returns
+`"https://ci.example.com"` instead, because the file is rendered as ERB as it is loaded.
+
 ## Contributing
 
 1. Fork it
