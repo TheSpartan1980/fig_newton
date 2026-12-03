@@ -1,3 +1,7 @@
+=== Unreleased
+* Enhancements
+  * Covered missing, empty and invalid configuration files with specs
+
 === Version 1.2.1
 * Enhancements
   * Added RuboCop with a clean run and a lint job in CI
