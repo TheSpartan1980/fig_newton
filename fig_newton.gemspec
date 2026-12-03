@@ -7,8 +7,8 @@ Gem::Specification.new do |gem|
   gem.email         = ['jeff.morgan@leandog.com', 'steve.jackson@leandogsoftware.com']
   gem.license       = 'MIT'
   gem.description   = 'Provides a simple mechanism to maintain and use different configurations stored in yml files.'
-  gem.summary       = 'Provides a simple mechanism to maintain and use different configurations stored in yml files.'
-  gem.homepage      = 'http://github.com/cheezy/fig_newton'
+  gem.summary       = 'YAML configuration files for test suites'
+  gem.homepage      = 'https://github.com/TheSpartan1980/fig_newton'
 
   gem.executables   = `git ls-files -- bin/*`.split("\n").map { |f| File.basename(f) }
   gem.files         = `git ls-files`.split("\n")
@@ -19,8 +19,8 @@ Gem::Specification.new do |gem|
 
   gem.add_dependency 'yml_reader', '~> 0.7'
 
-  gem.add_development_dependency 'cucumber', '>= 7.1'
-  gem.add_development_dependency 'rspec', '>= 3.11'
+  gem.add_development_dependency 'cucumber', '~> 12.0'
+  gem.add_development_dependency 'rspec', '~> 3.13'
   # Pinned: Gemfile.lock is not committed, and NewCops: enable means a new
   # RuboCop release can fail CI without a code change.
   gem.add_development_dependency 'rubocop', '~> 1.93'
