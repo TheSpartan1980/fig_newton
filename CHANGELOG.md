@@ -2,6 +2,7 @@
 * Enhancements
   * Covered missing, empty and invalid configuration files with specs
   * Specified include_yml, multi-file loading and ERB through load
+  * Added CONTRIBUTING.md with setup, test commands and the pull-request workflow
 * Fixes
   * Removed the RubyGems release rake task, which contradicted the GitHub-only release process
   * Pointed the gem homepage at this repository and pinned the development dependencies
