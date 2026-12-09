@@ -169,6 +169,12 @@ RSpec.describe FigNewton do
       expect(described_class.computed).to eq(2)
     end
 
+    it 'evaluates ERB in the hostname file' do
+      File.write(File.join(config_dir, 'testhost.yml'), "computed: <%= 1 + 1 %>\n")
+
+      expect(described_class.computed).to eq(2)
+    end
+
     it 'merges multiple files in order, with a later file winning' do
       File.write(File.join(config_dir, 'a.yml'), "shared: from_a\nonly_a: 1\n")
       File.write(File.join(config_dir, 'b.yml'), "shared: from_b\nonly_b: 2\n")
