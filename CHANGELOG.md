@@ -3,6 +3,7 @@
   * Removed the RubyGems release rake task, which contradicted the GitHub-only release process
   * Pointed the gem homepage at this repository and pinned the development dependencies
   * Corrected the missing quote in the README's require example
+  * Raised a named `EmptyConfigurationError` naming the file instead of a bare `TypeError` when a configuration file is empty
 * Enhancements
   * Covered missing, empty and invalid configuration files with specs
   * Specified include_yml, multi-file loading and ERB through load
