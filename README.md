@@ -129,8 +129,9 @@ and yet another named _systemtest.mydomain.com_ we can create files named the sa
 
 ## ERB in YAML files
 
-Files read through `FigNewton.load` — including the `default.yml` fallback — and files named by `FIG_NEWTON_FILE` are
-evaluated as ERB before the YAML is parsed, so they can read the environment or compute values at load time:
+Files read through `FigNewton.load` — including the `default.yml` fallback — files named by `FIG_NEWTON_FILE`, and files
+selected by hostname are evaluated as ERB before the YAML is parsed, so they can read the environment or compute values
+at load time:
 
 ```yaml
 base_url: <%= ENV.fetch('BASE_URL', 'http://localhost:3000') %>
@@ -142,8 +143,6 @@ base_url: <%= ENV.fetch('BASE_URL', 'http://localhost:3000') %>
 shared:
 <%= include_yml('shared.yml') %>
 ```
-
-A file selected by hostname is the exception: it is read with `YAML.load_file` and is **not** evaluated as ERB.
 
 ## Worked example
 

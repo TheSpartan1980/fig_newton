@@ -20,18 +20,22 @@ module FigNewton
 
     def read_file
       @yml = nil
-      if ENV['FIG_NEWTON_FILE']
-        @yml = ::YAML.load(ERB.new(File.read("#{yml_directory}/#{ENV['FIG_NEWTON_FILE']}")).result(binding))
-      end
-      unless @yml
-        hostname = Socket.gethostname
-        hostfile = "#{yml_directory}/#{hostname}.yml"
-        @yml = YAML.load_file hostfile if File.exist? hostfile
-      end
+      @yml = read_environment_file if ENV['FIG_NEWTON_FILE']
+      @yml ||= read_hostname_file
       FigNewton.load('default.yml') if @yml.nil?
     end
 
     private
+
+    def read_environment_file
+      path = "#{yml_directory}/#{ENV.fetch('FIG_NEWTON_FILE', nil)}"
+      ::YAML.load(ERB.new(File.read(path)).result(binding))
+    end
+
+    def read_hostname_file
+      path = "#{yml_directory}/#{Socket.gethostname}.yml"
+      ::YAML.load(ERB.new(File.read(path)).result(binding)) if File.exist? path
+    end
 
     def type_known?(value)
       known_types = [String, Integer, TrueClass, FalseClass, Symbol, Float, Array]

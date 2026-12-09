@@ -143,10 +143,18 @@ RSpec.describe FigNewton::Missing do
       before do
         allow(File).to receive(:exist?).and_call_original
         allow(File).to receive(:exist?).with("config/environments/#{hostname}.yml").and_return(true)
-        allow(YAML).to receive(:load_file).and_return({ 'host' => 'file' })
+        allow(File).to receive(:read).with("config/environments/#{hostname}.yml").and_return("host: file\n")
       end
 
       it 'loads the hostname file' do
+        subject.read_file
+        expect(subject.yml).to eq('host' => 'file')
+      end
+
+      it 'evaluates ERB in the hostname file' do
+        allow(File).to receive(:read).with("config/environments/#{hostname}.yml")
+                                     .and_return("host: <%= 'file' %>\n")
+
         subject.read_file
         expect(subject.yml).to eq('host' => 'file')
       end
