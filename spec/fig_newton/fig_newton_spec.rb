@@ -109,6 +109,37 @@ RSpec.describe FigNewton do
     end
   end
 
+  describe 'empty documents' do
+    let(:config_dir) { Dir.mktmpdir }
+
+    before do
+      allow(Socket).to receive(:gethostname).and_return('testhost')
+      described_class.yml_directory = config_dir
+      described_class.yml = nil
+    end
+
+    after do
+      described_class.yml_directory = nil
+      described_class.yml = nil
+      ENV.delete('FIG_NEWTON_FILE')
+      FileUtils.remove_entry(config_dir)
+    end
+
+    it 'names the file when an explicitly loaded file is empty' do
+      File.write(File.join(config_dir, 'empty.yml'), '')
+
+      expect { described_class.load('empty.yml') }
+        .to raise_error(FigNewton::EmptyConfigurationError, /empty\.yml is empty/)
+    end
+
+    it 'names default.yml when the fallback file is only whitespace' do
+      File.write(File.join(config_dir, 'default.yml'), "  \n\n")
+
+      expect { described_class.some_key }
+        .to raise_error(FigNewton::EmptyConfigurationError, /default\.yml is empty/)
+    end
+  end
+
   describe 'loading configuration' do
     let(:config_dir) { Dir.mktmpdir }
 
